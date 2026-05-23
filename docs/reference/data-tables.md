@@ -1,0 +1,81 @@
+# Reference Data Tables
+
+Use this file (or split into per-domain files later) for structured data that should remain easy to scan and update.
+
+## Interface inventory template
+
+| Interface ID | Domain | Direction | Input schema | Output schema | Reliability target | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| IF-001 | Computer Core | bidirectional | TBD | TBD | TBD | Starter placeholder |
+
+## Sensor logical stream template
+
+| Logical stream ID | Modality family | Producer | Product kind (`OBS`/`PROD`/`TRACK`) | Nominal latency class | Confidence policy | Persistence hint |
+| --- | --- | --- | --- | --- | --- | --- |
+| SEN-001 | powerplant/engineering | Reactor supervisory service | PROD (`REACTOR_SUPER_STATE`) | sub-100ms nominal | redundant merge + disagreement codes | ring + incident archive |
+
+## Life-support procedural template
+
+| Procedure ID | Trigger class | Arbiter linkage | Explicit auth gate | Audit level |
+| --- | --- | --- | --- | --- |
+| LS-P-xxxx | MINOR_DRIFT / ISOL_SOFT / DECONTAM / … | consumes `health_vector_LS` bands | survivor floor widen / multi-zone HARD | mandatory |
+
+## Device registry template
+
+| Device ID | Address | Device class | Area | Capability set | Trust level | Current state |
+| --- | --- | --- | --- | --- | --- | --- |
+| DV-001 | Engineering:Power:WarpCore:ControlUnit01 | actuator | Engineering | TBD | TBD | TBD |
+
+## Mode/state template
+
+| State ID | Name | Entry conditions | Exit conditions | Allowed operations | Blocked operations |
+| --- | --- | --- | --- | --- | --- |
+| ST-001 | Nominal | TBD | TBD | TBD | TBD |
+
+## Failure behavior template
+
+| Failure ID | Trigger | Detected by | Immediate response | Recovery path | Operator visibility |
+| --- | --- | --- | --- | --- | --- |
+| FL-001 | TBD | TBD | TBD | TBD | TBD |
+
+## Override/lockout policy template
+
+| Policy ID | Type | Scope | Trigger condition | Required auth | Max duration | Renewal allowed | Audit level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| POL-001 | override | subsystem | mission critical event | dual auth | 15m | yes | full |
+
+## EPS segment template
+
+| Segment ID | Segment class | Source | Destination | Max plasma flow | Isolation mode | Redundant path |
+| --- | --- | --- | --- | --- | --- | --- |
+| EPS-001 | primary trunk | Reactor core | Engineering section hub | TBD | auto | yes |
+
+## Warp geometry tuning template
+
+| Class ID | Nacelle spacing ratio | Coil segment count | Mean coil size index | Deflector aperture index | Nominal intermix ratio | Thermal margin floor |
+| --- | --- | --- | --- | --- | --- | --- |
+| WRP-001 | TBD | TBD | TBD | TBD | TBD | TBD |
+
+## Reactor phase-coil tuning template
+
+| Profile ID | Intermix ratio | Phase amplitude index | Phase offset index | Target interface area | Efficiency index | Thermal risk index |
+| --- | --- | --- | --- | --- | --- | --- |
+| RPC-001 | TBD | TBD | TBD | TBD | TBD | TBD |
+
+## Mode trigger tuning template
+
+| Profile ID | Subsystem | M1 enter | M2 enter | M3 enter | M4 enter | Exit hysteresis | Persistence window |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MTR-001 | Power and EPS | reserve < 25% for 30s | reserve < 15% for 15s | reserve < 8% for 10s | islanding active | yes | tuned by class |
+
+## Resource profile template
+
+| Profile ID | Scope (`system`/`device`) | Resource dimension | Min | Nominal | Max | Priority class | Shed allowed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RES-001 | system | power | TBD | TBD | TBD | A/B/C/D | yes/no |
+
+## Configuration profile template
+
+| Config ID | Layer (`default`/`override`/`runtime`) | Target scope | Source | Signature state | Reset behavior |
+| --- | --- | --- | --- | --- | --- |
+| CFG-001 | default | system profile | factory baseline | signed | restore on factory reset |
