@@ -312,7 +312,7 @@ Operator control remains high-level by default: intent and constraints are human
 
 #### Dilithium-specific diagnostics focus
 
-Diagnostics should track:
+Diagnostics for the dilithium assembly are exercised through profile **`DIAG-PWR-REACTOR`** at L2+ (see `../../computer/operations/diagnostics.md`). Track:
 
 - crystal lattice integrity indicators (crack growth, defect density trend)
 - moderation gain drift versus baseline calibration
@@ -696,168 +696,18 @@ It fuses multiple fast telemetry streams into stability and thermal margins that
 - local and distributed thermal loads (core, injectors, transfer paths, heat rejection loop)
 - valve/regulator positions and response lag
 
-### Sensor trust and diagnostics cycle
+### Sensor trust and diagnostics
 
-Prediction quality is only as good as sensor quality, so telemetry is always paired with sensor-confidence tracking.
+Reactor safety depends on **sensor trust** and **diagnostic depth**, not single-threshold trips. The ship-wide model — continuous validation, background cycles, L1–L4 requested runs, Diagnostic Profiles, command actions (`ENG.DIAG.*`), LCARS surfaces, and automation triggers — is defined in `../../computer/operations/diagnostics.md`.
 
-For each critical sensor channel, maintain:
+Reactor-specific execution uses profile **`DIAG-PWR-REACTOR`** in that doc. At this subsystem page, the important bindings are:
 
-- current health score (quality, noise, drift, dropout rate)
-- calibration age and last calibration result
-- redundancy group membership and peer agreement score
-- fault flags (stuck, lagging, implausible jump, saturation)
+- key telemetry inputs (above) feed both continuous trust and profile checklists
+- supervisory logic compares `A_rel_obs` to `A_rel_pred`; sustained disagreement widens margins and may force **L2**
+- L2+ tooltips may expose spread indices (`σ_r`, `σ_z`, `ε`) and model disagreement when observability allows
+- dilithium health checks are part of the reactor profile at L2+
 
-#### Continuous validation (normal operation)
-
-During normal operation, the computer continuously:
-
-1. compares redundant sensors measuring the same state
-2. checks values against physics-consistency constraints (for example energy and flow balance)
-3. rejects outliers that violate rate-of-change or plausibility envelopes
-4. updates confidence weights used by estimators and prediction models
-
-This means the safety model is weighted by trust, not by raw sensor count.
-
-#### Scheduled and event-driven diagnostics
-
-Diagnostics should run on two rhythms:
-
-- **scheduled cycle**: periodic built-in self-test, calibration check, and drift estimation
-- **event-driven cycle**: immediate diagnostic burst after anomalies, shock events, maintenance, or sensor disagreement spikes
-
-Required outputs from each diagnostic cycle:
-
-- pass/degraded/fail status per sensor channel
-- updated confidence and calibration offsets
-- maintenance recommendation and urgency class
-- whether operating envelope must be temporarily reduced
-
-#### Safety behavior when sensor confidence drops
-
-If confidence in critical channels degrades:
-
-1. tighten command safety limits and ramp rates
-2. require stronger agreement from remaining trusted channels
-3. increase use of conservative default models
-4. block high-risk commands if minimum observability is not met
-5. move to controlled down-mode if safe state cannot be verified
-
-The system should prefer reduced performance over uncertain high-energy operation.
-
-### Diagnostic levels (reactor and plasma operations)
-
-Use a four-level diagnostic model so operators can request the right depth quickly.
-
-### Ship-wide standard vs subsystem detail
-
-Diagnostic levels should be interpreted as both:
-
-- **ship-wide semantic standard**: L1 always means rapid health sweep, L2 integrity, L3 stress readiness, L4 certification depth
-- **subsystem-specific execution profile**: each system defines what exact checks satisfy that level
-
-This keeps command language consistent while preserving engineering realism across very different hardware domains.
-
-Operational rule:
-
-- command authority and UI should expose one common level vocabulary ship-wide
-- each subsystem owner publishes its own level checklists, timing expectations, and pass criteria
-- safety policy can require minimum level by command class and current risk posture
-
-#### Level 1 diagnostic (L1): rapid health sweep
-
-Purpose: fast go/no-go confidence check during routine ops.
-
-Covers:
-
-- sensor availability, freshness, and confidence minima
-- major actuator responsiveness (valves, regulators, phase-coil control path)
-- gross margin checks (stability, thermal, containment) against alert thresholds
-- active fault and lockout summary
-- redundancy posture (any critical channel currently single-threaded)
-
-Behavior:
-
-- non-intrusive and low-latency
-- safe to run frequently, including during sustained operation
-- reports pass/degraded/fail with top-priority remediation prompts
-
-#### Level 2 diagnostic (L2): subsystem integrity check
-
-Purpose: verify model fidelity and control-loop quality after anomalies or maintenance.
-
-Covers:
-
-- deeper sensor drift and cross-channel disagreement analysis
-- actuator lag, hysteresis, and control authority margin verification
-- thermal transport and heat rejection performance against expected response curves
-- EPS trunk and high-demand feed interlock health
-- short-horizon prediction residuals (model vs observed behavior)
-
-Behavior:
-
-- moderate duration
-- may temporarily cap aggressive ramps while tests execute
-- suitable after fault recovery or before high-demand mission phases
-
-#### Level 3 diagnostic (L3): stress and contingency readiness
-
-Purpose: confirm resilient behavior under elevated demand and partial failures.
-
-Covers:
-
-- controlled step/ramp response tests across reactor and plasma paths
-- failover and isolation path verification for selected fault scenarios
-- load-shedding policy execution checks by priority tier
-- protection trigger validation (down-mode and emergency boundaries)
-- audit and operator-feedback path completeness
-
-Behavior:
-
-- intrusive and planned
-- requires command approval window
-- may constrain propulsion envelope during execution
-
-#### Level 4 diagnostic (L4): maintenance-depth certification
-
-Purpose: maximum-depth verification after major repair, refit, or unresolved recurrent faults.
-
-Covers:
-
-- full calibration suite and sensor/actuator recertification
-- broad contingency matrix replay (including multiple concurrent degradations)
-- validation of baseline model parameters and safety thresholds
-- restart and recovery sequence validation from protected states
-- sign-off artifacts for engineering records
-
-Behavior:
-
-- long-duration and high-overhead
-- usually performed docked or in protected operating conditions
-- required before restoring full unrestricted reactor envelope after major work
-
-#### Practical operations rule
-
-- run **L1** continuously or on short cadence
-- schedule **L2** after anomaly events and routinely by watch cycle
-- run **L3** before missions expecting sustained high-demand regimes
-- reserve **L4** for post-refit, major repair, or recurring unresolved instability
-
-### What diagnostics check most often
-
-In routine operation, diagnostic suites prioritize early indicators of instability rather than waiting for hard failures.
-
-Common checks include:
-
-- sensor drift, dropout bursts, stale timestamps, and cross-sensor disagreement
-- metering valve response lag, overshoot, stiction, and repeatability loss
-- phase-coil timing jitter, actuator saturation, and divergence correction demand
-- containment field noise growth, regulator duty-cycle creep, and localized weak sectors
-- injector balance mismatch between matter and antimatter feed paths
-- plasma conditioning quality (off-spec transients, oscillation, impurity signatures)
-- EPS interlock health, isolation valve readiness, and branch pressure/flow anomalies
-- thermal loop performance (hotspot growth rate, cooling loop delay, reduced rejection capacity)
-- control-loop residual error trends and rising control authority consumption
-- command/telemetry path latency spikes that can destabilize fast control loops
+Do not duplicate level checklists here; edit the profile in `diagnostics.md` when reactor diagnostic behavior changes.
 
 ### Most common failure points (v0 ranking)
 

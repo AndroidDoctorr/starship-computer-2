@@ -77,6 +77,8 @@ Expected travel events that can legitimize discontinuous location updates:
 - shuttlecraft docking and hatch transition events
 - authorized maintenance transit events (for example Jefferies tube access logging)
 
+Locating **products**, retention, and emergency override modes are cataloged in `../../systems/groups/sensors/personnel-locating-and-privacy.md`—authorization consumes them conservatively; it does not enable raw corridor video by default.
+
 When plausibility fails, active sessions should be down-scoped to safe read-only posture until re-verification succeeds.
 
 ## Access scopes

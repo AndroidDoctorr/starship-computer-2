@@ -192,6 +192,7 @@ The bridge **MSD** is a **mission picture** surface (threat picture, hull overvi
 
 ### Related docs
 
+- `docs/computer/operations/diagnostics.md` — diagnostic levels, profiles, run lifecycle, access tiers, automation triggers
 - `docs/systems/power-and-propulsion-basics.md` — phase/interface model, intermix, EPS graph operator view
 - `docs/computer/interfaces/lcars.md` — workflow template and station profile model
 - `docs/reference/terminology.md` — `REACTOR_SUPER_STATE`, diagnostic levels, phase terminology

@@ -13,13 +13,13 @@ It tightens overlap with existing docs that already assume telemetry (fusion/war
 - **distribution**, **QoS posture**, and **who may subscribe** under policy
 - a **modality family** outline so simulation and schemas have stable buckets
 
-**Out of scope (tracked as open questions)**
+**Companion pages (sensor group)**
 
-- authoritative **per-class modality matrix** and mission loadouts (**Q-043** refinement)
-- long-term **retention**, cryptographic **evidence bundles**, fleet **track correlation** detail (**Q-044** refinement)
-- full **privacy model** for internal imaging vs presence-class events (**Q-047**)
-- versioned **schema registry** and wire formats (**Q-048**)
-- deliberate **fiction vs simulation fidelity** tiers for gameplay (**Q-049**)
+- per-class instrumentation and mission kits — `sensor-instrument-suites-by-class-and-role.md` (**Q-043**)
+- retention, replay, evidence bundles, fleet tracks, latency SLOs — `sensor-retention-replay-evidence-and-fleet-tracks.md` (**Q-044**)
+- personnel locating and privacy — `personnel-locating-and-privacy.md` (**Q-047**)
+- schema registry — `sensor-schema-registry.md` (**Q-048**)
+- simulation fidelity tiers — `sensor-simulation-fidelity-tiers.md` (**Q-049**)
 
 ---
 
@@ -42,7 +42,7 @@ Prefer **explicit contracts** (“this product arrives within X ms nominal, degr
 
 ## Modality families (catalog outline)
 
-Assignments to role or hull class remain **open** (**Q-043**); here we only carve **stable families** every schema can tag (`modality_family`).
+Assignments to role or hull class live in `sensor-instrument-suites-by-class-and-role.md` (**Q-043**); here we only carve **stable families** every schema can tag (`modality_family`).
 
 | Family | Typical sources | Representative quantities | Notes |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Examples: **`REACTOR_SUPER_STATE`**, **`ZONE_ENV_SUMMARY_A`**, **`EMC_BATTLE_NOI
 
 Time-extended hypotheses about entities outside or inside hull (friendly, unknown, phantom). Tracks carry **confidence**, **lifecycle** (coast vs firm), **source mixture** (“70% gravimetric seed, 30% EMS”).
 
-Tactical UI subscribes to **tracks**, not raw feeds, except in diagnostics posture.
+Tactical UI subscribes to **tracks**, not raw feeds, except in **diagnostics posture** (`../../../computer/operations/diagnostics.md`).
 
 Naming hint: **`obs.` / `prod.` / `track.` prefixes** during schema churn.
 
@@ -120,7 +120,7 @@ Reuse the spirit (not necessarily numeric parity) of **sensor-confidence bands**
 4. **Fuse / estimate** — redundant merge, Kalman-style or simpler weighted estimators per product class
 5. **Policy gate** — posture, zone classification, authorization filter **before** wide fan-out
 6. **Publish** — topic streams with QoS (see below)
-7. **Persist (selective)** — high-rate engineering often **ring-buffer**; critical incidents and command-relevant bundles **durable** (detail **Q-044**)
+7. **Persist (selective)** — high-rate engineering often **ring-buffer**; critical incidents and command-relevant bundles **durable** (see `sensor-retention-replay-evidence-and-fleet-tracks.md`)
 
 Vector/signal compute lives in the architecture fabric (`../../../computer/architecture.md`).
 
@@ -172,7 +172,7 @@ Two independent axes:
 
 Interior “where is everyone?” for **dramatic realism** conflicts with privacy; default per `../command-security/command-security-architecture.md`: **presence class** (`UNOCCUPIED`, `LOW_CONFIDENCE_PRESENCE`, `IDENTIFIED_CREW_COUNT`, etc.), not latent tracking of individuals without cause and policy.
 
-Science or medical suites may temporarily elevate Sickbay fidelity under **ethical logging** posture—explicitly **open** (**Q-047**).
+Science or medical suites may temporarily elevate Sickbay fidelity under **ethical logging** posture—see `personnel-locating-and-privacy.md` (**Q-047**).
 
 ---
 
@@ -189,5 +189,5 @@ Science or medical suites may temporarily elevate Sickbay fidelity under **ethic
 
 1. Life-support zoning and arbiter tie-ins once **`ZONE_ENV`** products are exercised in sim (`../../life-support/life-support-architecture-procedures-and-supervision.md`)
 2. Worked examples: “from coil phase error OBS to commanded warp verifier input” sequence diagram (optional companion page)
-3. Add **class / mission kit** columns to the modality matrix (**Q-043** — consumer×family scaffold is already in `sensor-modality-consumer-matrix.md`)
+3. Per-field schema payloads in data files per `sensor-schema-registry.md` (**Q-048**)
 

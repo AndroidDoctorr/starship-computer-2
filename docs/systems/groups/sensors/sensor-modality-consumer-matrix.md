@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Sanity-check **who should subscribe** to which **modality family** outputs before wiring sims or allocators. This is intentionally **consumer-oriented** — it does **not** decide what each hull mounts (**Q-043** adds class / role columns and required vs optional instrumentation).
+Sanity-check **who should subscribe** to which **modality family** outputs before wiring sims or allocators. This is intentionally **consumer-oriented** — per-hull instrumentation defaults live in `sensor-instrument-suites-by-class-and-role.md` (**Q-043**).
 
 Families and product kinds (`OBS` / `PROD` / `TRACK`) match `sensor-data-architecture-pipeline-and-truth-layers.md`.
 
@@ -28,7 +28,7 @@ Consumer domains stay **subsystem-shaped**, not hull-shaped.
 | **Powerplant / engineering** | pri | sec (plume/proximity thermal where modeled) | sec (EM coupling to emitters indirectly) | sec | gate (thermal/EM stress on pods when relevant) | sec (facility power/load correlation) | — | sec (aggregate “engineering stress” synopsis) | opt |
 | **Propulsion fields** | pri | pri (alignment, impulse demand truth) | sec | gate (warp field / harmonic coordination with shields) | sec | — | — | sec (formation nav inputs) | opt |
 | **Hull / structural / containment** | sec | pri (obstructions, docking loads) | sec (damage control picture) | pri (grid mechanical stress correlation) | gate (SITE integrity arcs) | sec (zone breach correlation) | sec (evac corridors, pressure cascades at building scale) | sec (hull emission / IFF correlation) | opt |
-| **Habitability / environmental** | sec | sec (carrier bay atmosphere if separated) | — | sec (environmental harmonic noise for sensitive modes) | gate (biosite / quarantine motifs) | pri | gate (presence vs sterile field — **Q-047**) | — | sec (planetary precursor context) |
+| **Habitability / environmental** | sec | sec (carrier bay atmosphere if separated) | — | sec (environmental harmonic noise for sensitive modes) | gate (biosite / quarantine motifs) | pri | gate (presence vs sterile field) | — | sec (planetary precursor context) |
 | **External navigation / traffic** | — | pri | pri (cue quality for tracks; not a substitute for `TRACK`) | sec (nav deflector coupling) | — | — | sec (traffic clears for restricted ops) | pri (shared picture / correlation) | opt |
 | **Tactical / threat** | sec | gate (traffic / hazard declarations) | pri | gate (`FIRE_SYNC`, threat arcs) | gate (shields/weapons EMC vector) | — | gate (battle posture escalation inputs) | pri | opt |
 | **Internal logistics / presence** | — | gate (traffic inside shuttlebay lines) | — | — | gate (routing / site clearance summaries) | sec | pri | sec (sensor packages rarely include internals by default policy) | — |
@@ -51,12 +51,13 @@ Consumer domains stay **subsystem-shaped**, not hull-shaped.
 When adding a new consumer (for example auxiliary craft flight computer):
 
 1. Mark which families are **pri** vs **gate** vs **sec** — anything **gate** belongs in verifier tables with explicit freshness bounds.
-2. If a modality is absent on a hull, degrade listed **sec** tiers first; challenge **gate** failures require posture or redundant instruments per class doc (**Q-043**).
+2. If a modality is absent on a hull, degrade listed **sec** tiers first; challenge **gate** failures require posture or redundant instruments per `sensor-instrument-suites-by-class-and-role.md`.
 
 ---
 
 ## Related
 
 - Pipeline & truth layers — `sensor-data-architecture-pipeline-and-truth-layers.md`
-- Open class matrix — **`Q-043`** (`../../../reference/open-questions.md`)
+- Class / mission kit instrumentation — `sensor-instrument-suites-by-class-and-role.md`
+- Personnel locating — `personnel-locating-and-privacy.md`
 - Life-support consumer semantics — `../life-support/life-support-architecture-procedures-and-supervision.md`

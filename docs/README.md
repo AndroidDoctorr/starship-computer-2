@@ -10,7 +10,7 @@ See `computer/README.md` for the full sectioned index. Top-level pages and subse
 - `computer/network-topology.md` - shipboard data network topology and re-routing
 - `computer/authority/` - identity, criticality, overrides, lockouts, control transfer
 - `computer/commands/` - lifecycle, addressing, orchestration, preemption
-- `computer/operations/` - degraded modes, mode transitions, alert posture, M3 matrix
+- `computer/operations/` - degraded modes, mode transitions, alert posture, M3 matrix, diagnostics
 - `computer/resources/` - allocation and configuration model
 - `computer/interfaces/` - LCARS and operator-facing surfaces
 

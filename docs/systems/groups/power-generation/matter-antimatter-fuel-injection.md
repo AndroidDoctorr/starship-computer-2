@@ -69,7 +69,7 @@ Intermix ratio `r_intermix = m_dot_a / m_dot_m` is achieved by **paired metering
 
 | Signature | Likely cause | Automated response |
 | --- | --- | --- |
-| Flow disagreement between redundant sensors | sensor fault or real leak | reduce envelope, favor matter-side conservatism, request L2 diagnostics |
+| Flow disagreement between redundant sensors | sensor fault or real leak | reduce envelope, favor matter-side conservatism, request L2 diagnostics (`DIAG-PWR-FUEL`) |
 | Antimatter transport pressure spike | field mismatch or geometry fault | halt extraction, isolate pod leg, shed non-critical load |
 | Ratio runaway trend | stuck valve or bad coordinator | cap feeds, execute controlled plateau, alert engineering |
 | Cryostat warm-up | cryo plant fault | derate maximum `m_dot_m`, may force fusion-biased power split |

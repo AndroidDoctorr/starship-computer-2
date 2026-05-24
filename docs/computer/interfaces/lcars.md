@@ -37,6 +37,7 @@ Consequence: a UI screen is an executable policy-and-workflow surface, not a sta
 ### 2) Workflow template layer
 
 - subsystem-specific flows (reactor diagnostic, helm course change, lockout control, etc)
+- diagnostic depth selection (L1–L4) bound to Diagnostic Profiles — see `../operations/diagnostics.md`
 - station profiles (bridge, engineering, tactical, handheld, wall panel)
 - mission posture variants (normal, yellow alert, red alert, degraded mode)
 

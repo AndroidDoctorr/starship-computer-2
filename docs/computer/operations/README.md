@@ -15,6 +15,7 @@ Effective policy is the pair `(AlertPosture, DegradedMode)`.
 - `mode-transitions.md` - subsystem trigger bands and ship-level mode arbiter
 - `alert-posture.md` - posture state machine, command/auth/UI overlays, declare/clear authority
 - `m3-survival-matrix.md` - per-subsystem allow/conditional/deny matrix in M3 Survival, plus class/mission overlays
+- `diagnostics.md` - L1–L4 model, Diagnostic Profiles, run lifecycle, operator surfaces, automation triggers
 
 ## How this section relates to others
 

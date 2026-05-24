@@ -52,7 +52,7 @@ Exact timings are class-specific; **order** is canonical:
 1. **R0/R1 trust** establishes local command path (`../../../computer/authority/bootstrap-trust.md`). Hardware stays in **interlock** until flags acknowledge staged boot.
 2. **Ultra-low auxiliary** (stored energy modules, critical break-glass battery packs—abstract) runs **Tier-0 compute** and **safety telemetry only**.
 3. **MPB partial energize** to **hold** existing antimatter topology without new extraction—**no new armed paths**.
-4. **CTR circulation** brings loops to temperature; **tank feed** remains blocked until injectors pass L1 diagnostic.
+4. **CTR circulation** brings loops to temperature; **tank feed** remains blocked until injectors pass L1 diagnostic (`DIAG-PWR-FUEL` + `DIAG-PWR-CRYO`; see `../../../computer/operations/diagnostics.md`).
 5. **First fusion module online** onto the **electrical bus**—now there is **sustained P_elec** for cryo load and magnet holding, not just stored energy.
 6. **Progressive enable**: breeder idle by default, impulse caps low, **core restart choreography** begins only when cryo+dilithium+dilithium thermal loops pass gating.
 

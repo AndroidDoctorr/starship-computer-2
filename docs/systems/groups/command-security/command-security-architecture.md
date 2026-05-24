@@ -37,7 +37,7 @@ Security-relevant **devices** publish state and accept constrained commands:
 - **door and hatch controllers** (locked, forced, maintenance dogged, breach alarm)
 - **internal force-field emitters** (armed, collapsed, faulted)
 - **secure storage** (weapons lockers, sensitive material bays)
-- **surveillance adjuncts** (corridor presence-class sensors—not raw voyeur footage in policy by default, but **presence/abnormal-motion** events for identity assurance)
+- **surveillance adjuncts** (corridor presence-class sensors—not raw voyeur footage in policy by default, but **presence/abnormal-motion** events for identity assurance; see `../sensors/personnel-locating-and-privacy.md`)
 
 Each device has a **zone binding** and **trust tier**. The computer uses their telemetry in **authorization** (for example “must be present in zone Z to arm force field F”) and **incident logging**.
 

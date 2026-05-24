@@ -8,11 +8,38 @@ Use this file (or split into per-domain files later) for structured data that sh
 | --- | --- | --- | --- | --- | --- | --- |
 | IF-001 | Computer Core | bidirectional | TBD | TBD | TBD | Starter placeholder |
 
+## Diagnostic profile template
+
+| Profile ID | Domain | Owner service | L1 max duration | L3 requires approval | Current revision | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| DIAG-PWR-REACTOR | Reactor and plasma | Reactor supervisory | 120s | yes | v0 | Full checklist in `../computer/operations/diagnostics.md` |
+| DIAG-PWR-FUEL | Fuel injection | Injection coordinator | 90s | yes | v0 | Pre-enable gate with cryo profile |
+| DIAG-PWR-CRYO | Cryo / MPB | Cryo plant supervisor | 180s | yes | v0 | Tank feed blocked until L1 pass |
+| DIAG-PWR-EPS | EPS distribution | EPS sectional supervisor | 120s | yes | v0 | Outline only |
+| DIAG-SEN-SUITE | Sensors | Ingest / fusion services | 60s | yes | v0 | Diagnostics posture for raw OBS |
+
+## Diagnostic run status template
+
+| Field | Type | Description |
+| --- | --- | --- |
+| run_id | uuid | Unique run identifier |
+| profile_id | string | e.g. `DIAG-PWR-REACTOR` |
+| level | enum | L1 / L2 / L3 / L4 |
+| state | enum | RUNNING / PASS / DEGRADED / FAIL / ABORTED |
+| started_at | timestamp | Ship time |
+| completed_at | timestamp | Ship time |
+| envelope_rec | enum | UNCHANGED / REDUCE / HOLD / RESTORE_CANDIDATE |
+| checks[] | array | { check_id, severity, result, detail_ref } |
+
 ## Sensor logical stream template
 
 | Logical stream ID | Modality family | Producer | Product kind (`OBS`/`PROD`/`TRACK`) | Nominal latency class | Confidence policy | Persistence hint |
 | --- | --- | --- | --- | --- | --- | --- |
 | SEN-001 | powerplant/engineering | Reactor supervisory service | PROD (`REACTOR_SUPER_STATE`) | sub-100ms nominal | redundant merge + disagreement codes | ring + incident archive |
+| SEN-002 | powerplant/engineering | Diagnostic executor | PROD (`DIAG_RUN_STATUS`) | per-run | full audit on FAIL | ring + incident archive |
+| SEN-003 | powerplant/engineering | Diagnostic executor | PROD (`DIAG_CHANNEL_HEALTH`) | 1s nominal | trust-weighted merge | ring |
+
+Latency SLO defaults by product class: `../systems/groups/sensors/sensor-retention-replay-evidence-and-fleet-tracks.md`.
 
 ## Life-support procedural template
 

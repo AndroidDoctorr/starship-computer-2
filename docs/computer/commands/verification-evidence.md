@@ -66,3 +66,5 @@ If any required item is missing or stale:
 ## Implementation note
 
 Treat the checklist as data-driven: ship class and mission profile may add items, but should not remove C2/C3 minima without a formal policy revision bump.
+
+**C2+ sensor-dependent commands** may require **`evidence.sensor_context`** slices per `../../systems/groups/sensors/sensor-retention-replay-evidence-and-fleet-tracks.md`.

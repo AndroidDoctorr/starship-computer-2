@@ -31,6 +31,6 @@ Use this file for principles that should apply in multiple docs or implementatio
 
 - Ship engineering safety standards should be treated as stricter than modern industrial norms
 - High-energy infrastructure should default to conservative control limits
-- Diagnostics should be first-class: if a failure cannot be quickly identified, the model is incomplete
+- Diagnostics should be first-class: if a failure cannot be quickly identified, the model is incomplete — see `../computer/operations/diagnostics.md`
 - Thermal margin is a first-order control variable, not an afterthought
 - Automation is foundational: normal operation should be autonomous with human supervision and exception handling

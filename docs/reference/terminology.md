@@ -32,8 +32,10 @@ Use this glossary for standardized language across docs and code.
 | Reactant Interface Area | Effective contact surface where matter and antimatter streams interact. | Smaller area is generally more controllable and thermally stable |
 | Effective Interface Area (`A_eff`) | Fused estimate of reaction-zone cross-section from spread observables (iso-contour or moment-based), normalized to class nominal—not a directly imaged flat disk. | Feeds `A_rel_obs`; see `power-and-propulsion-basics.md` interface layers |
 | Interface Spread Indices (`σ_r`, `σ_z`, `ε`) | Second-moment / eccentricity descriptors of the reaction envelope; explain “blurred” interface vs a crisp circle. | Shown on L2+ reactor diagnostics when observability allows |
-| Diagnostic Level (L1-L4) | Standardized depth tier for system diagnostics, from rapid health sweep to maintenance-depth certification. | Used to choose speed vs thoroughness and operational intrusiveness |
-| Diagnostic Profile | Subsystem-specific checklist and pass criteria implementing each diagnostic level. | Keeps L1-L4 vocabulary consistent while allowing domain detail |
+| Diagnostic Level (L1-L4) | Standardized depth tier for system diagnostics, from rapid health sweep to maintenance-depth certification. | Ship-wide semantics in `../computer/operations/diagnostics.md`; used to choose speed vs thoroughness and operational intrusiveness |
+| Diagnostic Profile | Subsystem-specific checklist and pass criteria implementing each diagnostic level. | Registry and reactor/fuel/cryo/sensor detail in `../computer/operations/diagnostics.md` |
+| Diagnostics posture | LCARS exception mode where tactical/sensor workflows may subscribe to raw `OBS` streams instead of fused `TRACK` products. | Normal ops use tracks; engineering sensor diagnostics use posture per `diagnostics.md` |
+| `DIAG_RUN_STATUS` | Published product summarizing an active or completed diagnostic run (level, profile, per-check results, envelope recommendation). | See `../computer/operations/diagnostics.md` |
 | Resource Profile | Declared minimum, nominal, and maximum needs for a resource dimension. | Used by allocator for throttle/shed decisions |
 | Factory Baseline | Signed default configuration shipped with hardware/system profile. | Target state for factory reset |
 | Offline Bootstrap Config | Limited manual config path available under constrained or unpowered conditions. | Must not grant high-risk operational authority alone |
@@ -54,6 +56,11 @@ Use this glossary for standardized language across docs and code.
 | Track | Time-extended hypothesis about an entity with confidence, source mixture, and lifecycle (coast vs update). | Tactical consumers subscribe to tracks, not always raw feeds |
 | Truth Layer (T0–T3) | Informal stacking from raw observation through subsystem fusion to mission world model; higher layers invalidate when lower trust drops. | UI may badge layer for operator judgment |
 | Sensor Posture Tier | Product availability/rate class tied to M3-style survival posture (`SURVIVE` / `OPERATE` / `EXPLORE` analogues). | Shedding lowers rate; does not silent-zero without flag |
+| Presence-Class Product | Occupancy summary without default individual tracking (`PRES_ZONE_CLASS`, chokepoint flow). | See `systems/groups/sensors/personnel-locating-and-privacy.md` |
+| Ethical Logging Mode | Declared posture (`ROUTINE`, `SECURITY_EMERGENCY`, `MEDICAL_TRIAGE`, `INVESTIGATION`) governing identified locating fidelity and retention. | Auto-expires; dual auth for investigation |
+| Sensor Retention Tier | Storage posture for sensor data: **T-hot** ring, **T-warm** incident, **T-cold** archive. | See `sensor-retention-replay-evidence-and-fleet-tracks.md` |
+| Schema Registry Epoch | Fleet catalog + ship overlay revision for `obs.` / `prod.` / `track.` wire contracts. | MAJOR bumps are breaking; see `sensor-schema-registry.md` |
+| Simulation Fidelity Class | Implementation depth for a modality family (**F0** stub through **F4** fleet-correlated). | Profile **P0–P3** in `sensor-simulation-fidelity-tiers.md` |
 | Pressure Zone (`PZ`) | Smallest habitat unit for soft isolation / airflow reshaping without implying full hull breach segregation. | See `systems/groups/life-support/life-support-architecture-procedures-and-supervision.md` |
 | Habitat Island (`HI`) | One or more PZs sharing balancing capacity (scrub/BTU borrow contracts). | Redundancy proof uses `HI_BALANCE_MARGIN` style telemetry |
 | Habitat Survivability Floor | Policy-defined environmental minima the computer may enforce regardless of comfort consent. | Distinct from discretionary comfort envelopes |

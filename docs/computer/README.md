@@ -17,7 +17,7 @@ computer/
 │
 ├── authority/      who can do what (auth, overrides, lockouts, control transfer)
 ├── commands/       command pipeline (lifecycle, addressing, orchestration, preemption)
-├── operations/     ship state (degraded modes, mode transitions, alert posture, M3)
+├── operations/     ship state (degraded modes, mode transitions, alert posture, M3, diagnostics)
 ├── resources/      allocation and configuration model
 └── interfaces/     operator-facing surfaces (LCARS)
 ```
@@ -50,6 +50,7 @@ computer/
 - `operations/mode-transitions.md` - subsystem trigger bands and ship-level arbiter
 - `operations/alert-posture.md` - Normal/Yellow/Red transitions and overlays
 - `operations/m3-survival-matrix.md` - per-subsystem allow/deny in M3 Survival
+- `operations/diagnostics.md` - diagnostic levels, profiles, lifecycle, LCARS surfaces, telemetry products
 
 ### `resources/` - allocation and configuration
 
@@ -65,6 +66,7 @@ computer/
 - **Failure-mode focus**: `redundancy-and-failover.md` -> `network-topology.md` -> `operations/degraded-modes.md` -> `operations/mode-transitions.md` -> `operations/m3-survival-matrix.md`
 - **Security focus**: `authority/authorization.md` -> `authority/overrides-and-lockouts.md` -> `authority/control-transfer.md` -> `operations/alert-posture.md`
 - **UI/operator focus**: `interfaces/lcars.md` -> `commands/lifecycle.md` -> `operations/alert-posture.md`
+- **Diagnostics focus**: `operations/diagnostics.md` -> `devices/consoles-and-io.md` -> `systems/power-and-propulsion-basics.md`
 
 ## Scope rule
 
